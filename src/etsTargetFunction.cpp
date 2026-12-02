@@ -7,6 +7,34 @@
 #include <cstddef>
 #include <numeric>
 
+bool rootsInsideCircle(std::vector<double> coef, double radius) {
+  // Schur-Cohn step-down test. Substituting z = radius * w, the roots of the
+  // polynomial (coefficients from the highest power down) lie strictly inside
+  // the circle if and only if every reflection coefficient has modulus below
+  // one.
+  const int degree = static_cast<int>(coef.size()) - 1;
+  const double radius_inv = 1 / radius;
+  double scale = 1;
+  for (double &c : coef) {
+    c *= scale;
+    scale *= radius_inv;
+  }
+  for (int k = degree; k > 0; k--) {
+    const double refl = coef[k] / coef[0];
+    if (!(std::fabs(refl) < 1)) {
+      return false;
+    }
+    const double denom = 1 - (refl * refl);
+    for (int i = 0, j = k; i <= j; i++, j--) {
+      const double ci = coef[i];
+      const double cj = coef[j];
+      coef[i] = (ci - (refl * cj)) / denom;
+      coef[j] = (cj - (refl * ci)) / denom;
+    }
+  }
+  return true;
+}
+
 EtsTargetFunction::EtsTargetFunction(const std::vector<double> &p_y,
                                      int p_nstate,
                                      int p_errortype,
@@ -99,7 +127,9 @@ void EtsTargetFunction::eval(const double *p_par, int p_par_length) {
                    this->errortype, this->trendtype, this->seasontype,
                    this->alpha, this->beta, this->gamma, this->phi,
                    this->e.data(), this->fits.data(), &this->lik,
-                   this->amse.data(), this->nmse);
+                   this->amse.data(),
+                   // Multi-step MSEs are only needed for the "amse" criterion
+                   this->opt_crit == "amse" ? this->nmse : 1);
 
   // Avoid perfect fits
   this->lik = std::max(this->lik, -1e10);
@@ -196,28 +226,7 @@ bool EtsTargetFunction::admissible() {
     opr.push_back(alpha + beta - alpha * phi + gamma - 1);
     opr.push_back(phi * (1 - alpha - gamma));
 
-    int degree = opr.size() - 1;
-
-    std::vector<double> opi;
-    opi.resize(opr.size(), 0);
-
-    std::vector<double> zeror(degree);
-    std::vector<double> zeroi(degree);
-
-    bool fail;
-
-    R_cpolyroot(opr.data(), opi.data(), &degree, zeror.data(), zeroi.data(),
-                &fail);
-
-    if (fail) return false;
-
-    double max = 0;
-    for (std::size_t i = 0; i < zeror.size(); i++) {
-      const double abs_val = std::sqrt(zeror[i] * zeror[i] + zeroi[i] * zeroi[i]);
-      max = std::max(max, abs_val);
-    }
-
-    if (max > 1 + 1e-10) return false;
+    if (!rootsInsideCircle(opr, 1 + 1e-10)) return false;
   }
 
   return true;

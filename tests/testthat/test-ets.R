@@ -188,3 +188,42 @@ test_that("ets() checks the class of model", {
     ets(cbind(lh, lh), model = Arima(lh))
   })
 })
+
+test_that("etsRootsInsideCircle() matches the largest root modulus", {
+  set.seed(1)
+  # Build polynomials (highest power first) from known real roots and
+  # complex-conjugate pairs, keeping moduli away from the unit circle
+  polys <- lapply(1:500, function(i) {
+    cf <- 1
+    mods <- numeric(0)
+    while (length(cf) < sample(2:26, 1)) {
+      mod <- sample(c(runif(1, 0, 0.99), runif(1, 1.01, 1.5)), 1)
+      if (runif(1) < 0.5) {
+        cf <- c(cf, 0) - mod * c(0, cf)
+      } else {
+        b <- -2 * mod * cos(runif(1, 0.1, 3))
+        cf <- c(cf, 0, 0) + b * c(0, cf, 0) + mod^2 * c(0, 0, cf)
+      }
+      mods <- c(mods, mod)
+    }
+    list(cf = cf, inside = max(mods) < 1)
+  })
+  expect_identical(
+    vapply(polys, \(p) etsRootsInsideCircle(p$cf, 1 + 1e-10), logical(1)),
+    vapply(polys, \(p) p$inside, logical(1))
+  )
+  expect_identical(etsRootsInsideCircle(c(1, -0.5), 1 + 1e-10), TRUE)
+  expect_identical(etsRootsInsideCircle(c(1, -1.5), 1 + 1e-10), FALSE)
+  expect_identical(etsRootsInsideCircle(c(1, -1), 1 + 1e-10), TRUE)
+  expect_identical(etsRootsInsideCircle(c(1, 0, 0), 1 + 1e-10), TRUE)
+  expect_identical(etsRootsInsideCircle(c(1, NaN), 1 + 1e-10), FALSE)
+})
+
+test_that("ets() uses nmse only for the amse criterion", {
+  fit_lik1 <- ets(USAccDeaths, model = "ANA", nmse = 1)
+  fit_lik3 <- ets(USAccDeaths, model = "ANA", nmse = 3)
+  expect_identical(fit_lik1$par, fit_lik3$par)
+  fit_amse1 <- ets(USAccDeaths, model = "ANA", opt.crit = "amse", nmse = 1)
+  fit_amse3 <- ets(USAccDeaths, model = "ANA", opt.crit = "amse", nmse = 3)
+  expect_gt(max(abs(fit_amse1$par - fit_amse3$par)), 1e-6)
+})

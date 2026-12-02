@@ -37,7 +37,7 @@
 * `dm.test()` now excludes missing forecast errors from the sample size used for the test statistic and for checking `h` (@chenyangsu, #1342).
 * `easter()` now returns the correct fractions when Easter spans two months or quarters and the series starts in April (or the second quarter) or ends in March (or the first quarter).
 * `ets()` now keeps the series name for short series.
-* `ets()` no longer treats parameters as admissible when the polynomial root search fails.
+* `ets()` is now much faster for seasonal models, as the admissibility check uses the Schur-Cohn stability test instead of a polynomial root search. Fits can differ very slightly when parameters lie on the admissibility boundary.
 * `ets()` now uses the same degrees of freedom for `sigma2` as the original fit when refitting with `use.initial.values = TRUE`.
 * `ets()` now gives an error when refitting a seasonal model with `use.initial.values = TRUE` to data whose frequency differs from the seasonal period of the model, instead of returning a model with invalid fitted values and residuals.
 * `fitted()` for ARIMA models with `h > 1` now returns fits on the original scale when `lambda` is used. Previously it mixed the original and transformed scales (@sunsided, #1343).

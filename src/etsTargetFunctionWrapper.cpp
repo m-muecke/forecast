@@ -79,3 +79,9 @@ Rcpp::List etsNelderMead(Rcpp::NumericVector par,
     Rcpp::Named("fncount") = fncount
   );
 }
+
+// Exposed for testing the admissibility check against polyroot()
+// [[Rcpp::export(rng = false)]]
+bool etsRootsInsideCircle(const std::vector<double> &coef, double radius) {
+  return rootsInsideCircle(coef, radius);
+}

@@ -122,6 +122,17 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// etsRootsInsideCircle
+bool etsRootsInsideCircle(const std::vector<double>& coef, double radius);
+RcppExport SEXP _forecast_etsRootsInsideCircle(SEXP coefSEXP, SEXP radiusSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::traits::input_parameter< const std::vector<double>& >::type coef(coefSEXP);
+    Rcpp::traits::input_parameter< double >::type radius(radiusSEXP);
+    rcpp_result_gen = Rcpp::wrap(etsRootsInsideCircle(coef, radius));
+    return rcpp_result_gen;
+END_RCPP
+}
 // makeBATSWMatrix
 List makeBATSWMatrix(const Nullable<double>& smallPhi, const Nullable<IntegerVector>& sPeriods, const Nullable<NumericVector>& arCoefs, const Nullable<NumericVector>& maCoefs);
 RcppExport SEXP _forecast_makeBATSWMatrix(SEXP smallPhiSEXP, SEXP sPeriodsSEXP, SEXP arCoefsSEXP, SEXP maCoefsSEXP) {
@@ -279,6 +290,7 @@ static const R_CallMethodDef CallEntries[] = {
     {"_forecast_calcTBATSFaster", (DL_FUNC) &_forecast_calcTBATSFaster, 8},
     {"_forecast_etsTargetFunctionInit", (DL_FUNC) &_forecast_etsTargetFunctionInit, 22},
     {"_forecast_etsNelderMead", (DL_FUNC) &_forecast_etsNelderMead, 9},
+    {"_forecast_etsRootsInsideCircle", (DL_FUNC) &_forecast_etsRootsInsideCircle, 2},
     {"_forecast_makeBATSWMatrix", (DL_FUNC) &_forecast_makeBATSWMatrix, 4},
     {"_forecast_makeBATSGMatrix", (DL_FUNC) &_forecast_makeBATSGMatrix, 6},
     {"_forecast_makeTBATSWMatrix", (DL_FUNC) &_forecast_makeTBATSWMatrix, 5},

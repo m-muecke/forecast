@@ -7,10 +7,11 @@ void etscalc_internal(const double *y, int n, const double *x_init, double *stat
   int error, int trend, int season, double alpha, double beta, double gamma, double phi,
   double *e, double *fits, double *lik, double *amse, int nmse);
 
-void R_cpolyroot(double *opr, double *opi, int *degree,
-  double *zeror, double *zeroi, bool *fail);
-
 }
+
+// True if all roots of the polynomial with coefficients `coef` (highest power
+// first) have modulus less than `radius`
+bool rootsInsideCircle(std::vector<double> coef, double radius);
 
 class EtsTargetFunction {
 

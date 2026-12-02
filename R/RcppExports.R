@@ -25,6 +25,10 @@ etsNelderMead <- function(par, env, abstol, intol, alpha, beta, gamma, trace, ma
     .Call(`_forecast_etsNelderMead`, par, env, abstol, intol, alpha, beta, gamma, trace, maxit)
 }
 
+etsRootsInsideCircle <- function(coef, radius) {
+    .Call(`_forecast_etsRootsInsideCircle`, coef, radius)
+}
+
 makeBATSWMatrix <- function(smallPhi, sPeriods, arCoefs, maCoefs) {
     .Call(`_forecast_makeBATSWMatrix`, smallPhi, sPeriods, arCoefs, maCoefs)
 }
