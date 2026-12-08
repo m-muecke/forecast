@@ -159,6 +159,9 @@ auto.arima <- function(
       stop("`xreg` must be a numeric matrix or a numeric vector.")
     }
     xreg <- as.matrix(xreg)
+    if (NROW(xreg) != length(missing)) {
+      stop("`xreg` must have the same number of rows as the length of `y`.")
+    }
     xreg <- xreg[firstnonmiss:NROW(xreg), , drop = FALSE]
   }
 

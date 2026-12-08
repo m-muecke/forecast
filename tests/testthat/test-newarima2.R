@@ -47,6 +47,15 @@ test_that("auto.arima() truncates xreg alongside x with approximation", {
   expect_s3_class(fit, "Arima")
 })
 
+test_that("auto.arima() errors when xreg and y lengths differ", {
+  y <- ts(c(NA, NA, NA, NA, rnorm(20)))
+  expect_snapshot(auto.arima(y, xreg = matrix(1:3)), error = TRUE)
+  expect_snapshot(
+    auto.arima(ts(rnorm(50)), xreg = matrix(numeric(0), ncol = 1)),
+    error = TRUE
+  )
+})
+
 test_that("auto.arima() errors when all data are missing", {
   expect_snapshot(auto.arima(ts(rep(NA_real_, 20))), error = TRUE)
 })
