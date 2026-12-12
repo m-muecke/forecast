@@ -2,6 +2,15 @@
 
 ## forecast (development version)
 
+- [`forecast.fracdiff()`](https://pkg.robjhyndman.com/forecast/reference/forecast.Arima.md)
+  now gives correct forecasts when the series has leading missing
+  values. Previously the length of the untrimmed series was used, giving
+  wrong forecasts and a warning.
+
+## forecast 9.1.0
+
+CRAN release: 2026-12-10
+
 ### New features
 
 - [`croston_model()`](https://pkg.robjhyndman.com/forecast/reference/croston_model.md)
