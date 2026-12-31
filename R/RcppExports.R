@@ -13,6 +13,10 @@ calcTBATSFaster <- function(y, yHat, wTranspose, F, x, g, e, xNought) {
     invisible(.Call(`_forecast_calcTBATSFaster`, y, yHat, wTranspose, F, x, g, e, xNought))
 }
 
+hasStableD <- function(F, g, wTranspose, bound) {
+    .Call(`_forecast_hasStableD`, F, g, wTranspose, bound)
+}
+
 etsTargetFunctionInit <- function(y, nstate, errortype, trendtype, seasontype, lower, upper, opt_crit, nmse, bounds, m, optAlpha, optBeta, optGamma, optPhi, givenBeta, givenGamma, alpha, beta, gamma, phi, rho) {
     .Call(`_forecast_etsTargetFunctionInit`, y, nstate, errortype, trendtype, seasontype, lower, upper, opt_crit, nmse, bounds, m, optAlpha, optBeta, optGamma, optPhi, givenBeta, givenGamma, alpha, beta, gamma, phi, rho)
 }

@@ -7,6 +7,7 @@
 * `logLik()`, `AIC()` and `BIC()` no longer return `NA` for `tslm()` models with missing values, and `nobs()` and `extractAIC()` no longer count the missing rows. `extractAIC()` also now allows for the weights in weighted `tslm()` models.
 * `residuals()` with `type = "deviance"` now returns weighted residuals for weighted `tslm()` models, so `deviance()` and `sigma()` give correct results.
 * `arfima()` no longer errors when refitting with `model` to a series with leading or trailing missing values.
+* `bats()` and `tbats()` are now faster, especially `tbats()` for long series with several seasonal periods. Estimates are unchanged apart from rounding.
 * `bats()` and `tbats()` now store the series as fitted when there are missing values, so forecasts start after the last observation used. Previously only the longest contiguous portion was fitted, but the forecasts and fitted values were dated as if the whole series had been used, and `tbats()` failed for non-seasonal time series (@saif06910, #1354).
 * `forecast.fracdiff()` now gives correct forecasts when the series has leading missing values. Previously the length of the untrimmed series was used, giving wrong forecasts and a warning (@saif06910, #1350).
 * `residuals()` with `type = "response"` now returns residuals on the original scale for `mean_model()` and `rw_model()` models with a Box-Cox transformation, instead of the transformed-scale innovation residuals (@saif06910, #1351).

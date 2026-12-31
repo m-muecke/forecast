@@ -52,6 +52,19 @@ BEGIN_RCPP
     return R_NilValue;
 END_RCPP
 }
+// hasStableD
+bool hasStableD(const arma::mat& F, const arma::mat& g, const arma::mat& wTranspose, double bound);
+RcppExport SEXP _forecast_hasStableD(SEXP FSEXP, SEXP gSEXP, SEXP wTransposeSEXP, SEXP boundSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::traits::input_parameter< const arma::mat& >::type F(FSEXP);
+    Rcpp::traits::input_parameter< const arma::mat& >::type g(gSEXP);
+    Rcpp::traits::input_parameter< const arma::mat& >::type wTranspose(wTransposeSEXP);
+    Rcpp::traits::input_parameter< double >::type bound(boundSEXP);
+    rcpp_result_gen = Rcpp::wrap(hasStableD(F, g, wTranspose, bound));
+    return rcpp_result_gen;
+END_RCPP
+}
 // etsTargetFunctionInit
 Rcpp::Environment etsTargetFunctionInit(const Rcpp::NumericVector& y, int nstate, int errortype, int trendtype, int seasontype, const Rcpp::NumericVector& lower, const Rcpp::NumericVector& upper, const std::string& opt_crit, int nmse, const std::string& bounds, int m, bool optAlpha, bool optBeta, bool optGamma, bool optPhi, bool givenBeta, bool givenGamma, double alpha, double beta, double gamma, double phi, Rcpp::Environment& rho);
 RcppExport SEXP _forecast_etsTargetFunctionInit(SEXP ySEXP, SEXP nstateSEXP, SEXP errortypeSEXP, SEXP trendtypeSEXP, SEXP seasontypeSEXP, SEXP lowerSEXP, SEXP upperSEXP, SEXP opt_critSEXP, SEXP nmseSEXP, SEXP boundsSEXP, SEXP mSEXP, SEXP optAlphaSEXP, SEXP optBetaSEXP, SEXP optGammaSEXP, SEXP optPhiSEXP, SEXP givenBetaSEXP, SEXP givenGammaSEXP, SEXP alphaSEXP, SEXP betaSEXP, SEXP gammaSEXP, SEXP phiSEXP, SEXP rhoSEXP) {
@@ -269,6 +282,7 @@ static const R_CallMethodDef CallEntries[] = {
     {"_forecast_calcBATS", (DL_FUNC) &_forecast_calcBATS, 7},
     {"_forecast_calcWTilda", (DL_FUNC) &_forecast_calcWTilda, 2},
     {"_forecast_calcTBATSFaster", (DL_FUNC) &_forecast_calcTBATSFaster, 8},
+    {"_forecast_hasStableD", (DL_FUNC) &_forecast_hasStableD, 4},
     {"_forecast_etsTargetFunctionInit", (DL_FUNC) &_forecast_etsTargetFunctionInit, 22},
     {"_forecast_admissible", (DL_FUNC) &_forecast_admissible, 5},
     {"_forecast_etsNelderMead", (DL_FUNC) &_forecast_etsNelderMead, 9},

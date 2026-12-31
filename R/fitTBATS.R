@@ -649,6 +649,21 @@ calcLikelihoodTBATS <- function(
     tau = tau
   )
 
+  # Skip the filter if the parameters are going to be rejected
+  if (
+    !checkAdmissibility(
+      opt.env,
+      box.cox = box.cox.parameter,
+      small.phi = small.phi,
+      ar.coefs = ar.coefs,
+      ma.coefs = ma.coefs,
+      bc.lower = bc.lower,
+      bc.upper = bc.upper
+    )
+  ) {
+    return(Inf)
+  }
+
   mat.transformed.y <- BoxCox(opt.env$y, box.cox.parameter)
   n <- ncol(opt.env$y)
 
@@ -675,22 +690,7 @@ calcLikelihoodTBATS <- function(
     return(Inf)
   }
 
-  opt.env$D <- opt.env$F - opt.env$g %*% opt.env$w.transpose
-  if (
-    checkAdmissibility(
-      opt.env,
-      box.cox = box.cox.parameter,
-      small.phi = small.phi,
-      ar.coefs = ar.coefs,
-      ma.coefs = ma.coefs,
-      bc.lower = bc.lower,
-      bc.upper = bc.upper
-    )
-  ) {
-    return(log.likelihood)
-  } else {
-    return(Inf)
-  }
+  log.likelihood
 }
 
 calcLikelihoodNOTransformedTBATS <- function(
@@ -763,6 +763,19 @@ calcLikelihoodNOTransformedTBATS <- function(
     tau = tau
   )
 
+  # Skip the filter if the parameters are going to be rejected
+  if (
+    !checkAdmissibility(
+      opt.env = opt.env,
+      box.cox = NULL,
+      small.phi = small.phi,
+      ar.coefs = ar.coefs,
+      ma.coefs = ma.coefs
+    )
+  ) {
+    return(Inf)
+  }
+
   n <- ncol(opt.env$y)
 
   calcTBATSFaster(
@@ -785,19 +798,5 @@ calcLikelihoodNOTransformedTBATS <- function(
     return(Inf)
   }
 
-  opt.env$D <- opt.env$F - opt.env$g %*% opt.env$w.transpose
-
-  if (
-    checkAdmissibility(
-      opt.env = opt.env,
-      box.cox = NULL,
-      small.phi = small.phi,
-      ar.coefs = ar.coefs,
-      ma.coefs = ma.coefs
-    )
-  ) {
-    return(log.likelihood)
-  } else {
-    return(Inf)
-  }
+  log.likelihood
 }

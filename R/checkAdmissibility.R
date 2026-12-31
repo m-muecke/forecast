@@ -42,12 +42,6 @@ checkAdmissibility <- function(
       }
     }
   }
-  # Check the eigen values of the D matrix
-  D.eigen.values <- eigen(
-    opt.env$D,
-    symmetric = FALSE,
-    only.values = TRUE
-  )$values
-
-  all(abs(D.eigen.values) < 1 + 1e-2)
+  # Check the eigenvalues of the D matrix
+  hasStableD(opt.env$F, opt.env$g, opt.env$w.transpose, 1 + 1e-2)
 }
