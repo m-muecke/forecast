@@ -594,7 +594,7 @@ calcLikelihood <- function(
   mat.transformed.y <- BoxCox(opt.env$y, box.cox.parameter)
   n <- ncol(opt.env$y)
 
-  calcBATSFaster(
+  calcTBATSFaster(
     y = mat.transformed.y,
     yHat = opt.env$y.hat,
     wTranspose = opt.env$w.transpose,
@@ -602,12 +602,7 @@ calcLikelihood <- function(
     x = opt.env$x,
     g = opt.env$g,
     e = opt.env$e,
-    xNought = x.nought,
-    sPeriods = seasonal.periods,
-    beta = beta.v,
-    tau = as.integer(tau),
-    p = as.integer(p),
-    q = as.integer(q)
+    xNought = x.nought
   )
 
   log.likelihood <- n *
@@ -719,7 +714,7 @@ calcLikelihoodNOTransformed <- function(
   )
   n <- ncol(opt.env$y)
 
-  calcBATSFaster(
+  calcTBATSFaster(
     y = opt.env$y,
     yHat = opt.env$y.hat,
     wTranspose = opt.env$w.transpose,
@@ -727,12 +722,7 @@ calcLikelihoodNOTransformed <- function(
     x = opt.env$x,
     g = opt.env$g,
     e = opt.env$e,
-    xNought = x.nought,
-    sPeriods = seasonal.periods,
-    beta = beta.v,
-    tau = as.integer(tau),
-    p = as.integer(p),
-    q = as.integer(q)
+    xNought = x.nought
   )
 
   log.likelihood <- n * log(sum(opt.env$e^2))

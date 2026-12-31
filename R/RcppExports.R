@@ -5,10 +5,6 @@ calcBATS <- function(y, yHat, wTranspose, F, x, g, e) {
     invisible(.Call(`_forecast_calcBATS`, y, yHat, wTranspose, F, x, g, e))
 }
 
-calcBATSFaster <- function(y, yHat, wTranspose, F, x, g, e, xNought, sPeriods, beta, tau, p, q) {
-    invisible(.Call(`_forecast_calcBATSFaster`, y, yHat, wTranspose, F, x, g, e, xNought, sPeriods, beta, tau, p, q))
-}
-
 calcWTilda <- function(wTildaTranspose, D) {
     invisible(.Call(`_forecast_calcWTilda`, wTildaTranspose, D))
 }

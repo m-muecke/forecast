@@ -26,27 +26,6 @@ BEGIN_RCPP
     return R_NilValue;
 END_RCPP
 }
-// calcBATSFaster
-void calcBATSFaster(const arma::mat& y, arma::mat& yHat, const arma::mat& wTranspose, const arma::mat& F, arma::mat& x, const arma::mat& g, arma::mat& e, const arma::mat& xNought, const Nullable<IntegerVector>& sPeriods, const Nullable<double>& beta, int tau, int p, int q);
-RcppExport SEXP _forecast_calcBATSFaster(SEXP ySEXP, SEXP yHatSEXP, SEXP wTransposeSEXP, SEXP FSEXP, SEXP xSEXP, SEXP gSEXP, SEXP eSEXP, SEXP xNoughtSEXP, SEXP sPeriodsSEXP, SEXP betaSEXP, SEXP tauSEXP, SEXP pSEXP, SEXP qSEXP) {
-BEGIN_RCPP
-    Rcpp::traits::input_parameter< const arma::mat& >::type y(ySEXP);
-    Rcpp::traits::input_parameter< arma::mat& >::type yHat(yHatSEXP);
-    Rcpp::traits::input_parameter< const arma::mat& >::type wTranspose(wTransposeSEXP);
-    Rcpp::traits::input_parameter< const arma::mat& >::type F(FSEXP);
-    Rcpp::traits::input_parameter< arma::mat& >::type x(xSEXP);
-    Rcpp::traits::input_parameter< const arma::mat& >::type g(gSEXP);
-    Rcpp::traits::input_parameter< arma::mat& >::type e(eSEXP);
-    Rcpp::traits::input_parameter< const arma::mat& >::type xNought(xNoughtSEXP);
-    Rcpp::traits::input_parameter< const Nullable<IntegerVector>& >::type sPeriods(sPeriodsSEXP);
-    Rcpp::traits::input_parameter< const Nullable<double>& >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< int >::type tau(tauSEXP);
-    Rcpp::traits::input_parameter< int >::type p(pSEXP);
-    Rcpp::traits::input_parameter< int >::type q(qSEXP);
-    calcBATSFaster(y, yHat, wTranspose, F, x, g, e, xNought, sPeriods, beta, tau, p, q);
-    return R_NilValue;
-END_RCPP
-}
 // calcWTilda
 void calcWTilda(arma::mat& wTildaTranspose, const arma::mat& D);
 RcppExport SEXP _forecast_calcWTilda(SEXP wTildaTransposeSEXP, SEXP DSEXP) {
@@ -288,7 +267,6 @@ RcppExport SEXP etssimulate(SEXP, SEXP, SEXP, SEXP, SEXP, SEXP, SEXP, SEXP, SEXP
 
 static const R_CallMethodDef CallEntries[] = {
     {"_forecast_calcBATS", (DL_FUNC) &_forecast_calcBATS, 7},
-    {"_forecast_calcBATSFaster", (DL_FUNC) &_forecast_calcBATSFaster, 13},
     {"_forecast_calcWTilda", (DL_FUNC) &_forecast_calcWTilda, 2},
     {"_forecast_calcTBATSFaster", (DL_FUNC) &_forecast_calcTBATSFaster, 8},
     {"_forecast_etsTargetFunctionInit", (DL_FUNC) &_forecast_etsTargetFunctionInit, 22},
