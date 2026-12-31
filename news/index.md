@@ -2,9 +2,64 @@
 
 ## forecast (development version)
 
+- [`ets()`](https://pkg.robjhyndman.com/forecast/reference/ets.md) is
+  now more than twice as fast for monthly data, with a smaller gain for
+  quarterly data. Very small changes in estimates occur for some short
+  series, mostly because rounding error no longer rejects valid
+  parameters of seasonal models without a trend
+  ([@saif06910](https://github.com/saif06910),
+  [\#1353](https://github.com/robjhyndman/forecast/issues/1353)).
+- [`ets()`](https://pkg.robjhyndman.com/forecast/reference/ets.md) with
+  `bounds = "admissible"` now considers seasonal models without a trend
+  for quarterly data. Previously their starting values were wrongly
+  rejected due to rounding error
+  ([\#1353](https://github.com/robjhyndman/forecast/issues/1353)).
+- [`ses()`](https://pkg.robjhyndman.com/forecast/reference/ses.md),
+  [`holt()`](https://pkg.robjhyndman.com/forecast/reference/ses.md) and
+  [`hw()`](https://pkg.robjhyndman.com/forecast/reference/ses.md) with
+  `initial = "simple"`, a Box-Cox transformation and `biasadj = TRUE` no
+  longer return all-`NA` fitted values when some observations are
+  missing ([@CustomBooch](https://github.com/CustomBooch),
+  [\#1355](https://github.com/robjhyndman/forecast/issues/1355)).
+- [`CV()`](https://pkg.robjhyndman.com/forecast/reference/CV.md) now
+  handles
+  [`tslm()`](https://pkg.robjhyndman.com/forecast/reference/tslm.md)
+  models with missing values. Previously it gave an error or used too
+  many observations in the information criteria. The information
+  criteria are also now correct for weighted
+  [`tslm()`](https://pkg.robjhyndman.com/forecast/reference/tslm.md)
+  models ([@CustomBooch](https://github.com/CustomBooch),
+  [\#1356](https://github.com/robjhyndman/forecast/issues/1356)).
+- [`logLik()`](https://rdrr.io/r/stats/logLik.html),
+  [`AIC()`](https://rdrr.io/r/stats/AIC.html) and
+  [`BIC()`](https://rdrr.io/r/stats/AIC.html) no longer return `NA` for
+  [`tslm()`](https://pkg.robjhyndman.com/forecast/reference/tslm.md)
+  models with missing values, and
+  [`nobs()`](https://rdrr.io/r/stats/nobs.html) and
+  [`extractAIC()`](https://rdrr.io/r/stats/extractAIC.html) no longer
+  count the missing rows.
+  [`extractAIC()`](https://rdrr.io/r/stats/extractAIC.html) also now
+  allows for the weights in weighted
+  [`tslm()`](https://pkg.robjhyndman.com/forecast/reference/tslm.md)
+  models.
+- [`residuals()`](https://rdrr.io/r/stats/residuals.html) with
+  `type = "deviance"` now returns weighted residuals for weighted
+  [`tslm()`](https://pkg.robjhyndman.com/forecast/reference/tslm.md)
+  models, so [`deviance()`](https://rdrr.io/r/stats/deviance.html) and
+  [`sigma()`](https://rdrr.io/r/stats/sigma.html) give correct results.
 - [`arfima()`](https://pkg.robjhyndman.com/forecast/reference/arfima.md)
   no longer errors when refitting with `model` to a series with leading
   or trailing missing values.
+- [`bats()`](https://pkg.robjhyndman.com/forecast/reference/bats.md) and
+  [`tbats()`](https://pkg.robjhyndman.com/forecast/reference/tbats.md)
+  now store the series as fitted when there are missing values, so
+  forecasts start after the last observation used. Previously only the
+  longest contiguous portion was fitted, but the forecasts and fitted
+  values were dated as if the whole series had been used, and
+  [`tbats()`](https://pkg.robjhyndman.com/forecast/reference/tbats.md)
+  failed for non-seasonal time series
+  ([@saif06910](https://github.com/saif06910),
+  [\#1354](https://github.com/robjhyndman/forecast/issues/1354)).
 - [`forecast.fracdiff()`](https://pkg.robjhyndman.com/forecast/reference/forecast.Arima.md)
   now gives correct forecasts when the series has leading missing
   values. Previously the length of the untrimmed series was used, giving
@@ -42,6 +97,65 @@
   fitted smoothing spline). Previously, the innovation residuals of
   models without a Box-Cox transformation, and all response residuals,
   were the smooth residuals.
+- [`thetaf()`](https://pkg.robjhyndman.com/forecast/reference/forecast.theta_model.md)
+  and
+  [`forecast.theta_model()`](https://pkg.robjhyndman.com/forecast/reference/forecast.theta_model.md)
+  now scale the prediction intervals by the seasonal component when the
+  seasonality is multiplicative. Previously the intervals were too wide
+  in low seasons and too narrow in high seasons. The bias adjustment
+  used when `biasadj = TRUE` is similarly corrected for both forecasts
+  and fitted values
+  ([@numero-uno-jpn](https://github.com/numero-uno-jpn),
+  [\#1357](https://github.com/robjhyndman/forecast/issues/1357)).
+- [`is.constant()`](https://pkg.robjhyndman.com/forecast/reference/is.constant.md)
+  now ignores missing values. As a result,
+  [`auto.arima()`](https://pkg.robjhyndman.com/forecast/reference/auto.arima.md)
+  gives correct forecasts for constant series and exact linear trends
+  with missing values, rather than zero or flat forecasts, and
+  [`thetaf()`](https://pkg.robjhyndman.com/forecast/reference/forecast.theta_model.md)
+  no longer errors for constant seasonal series with missing values
+  ([@numero-uno-jpn](https://github.com/numero-uno-jpn),
+  [\#1358](https://github.com/robjhyndman/forecast/issues/1358)).
+- [`auto.arima()`](https://pkg.robjhyndman.com/forecast/reference/auto.arima.md)
+  with `truncate` now stores the truncated series the model was fitted
+  to. Previously it stored the full series, so drift forecasts did not
+  continue from the end of the data and
+  [`fitted()`](https://rdrr.io/r/stats/fitted.values.html) and
+  [`residuals()`](https://rdrr.io/r/stats/residuals.html) were shorter
+  than the stored series ([@sunsided](https://github.com/sunsided),
+  [\#1345](https://github.com/robjhyndman/forecast/issues/1345)).
+- [`holt()`](https://pkg.robjhyndman.com/forecast/reference/ses.md) and
+  [`hw()`](https://pkg.robjhyndman.com/forecast/reference/ses.md) with
+  `initial = "simple"`, and
+  [`ets()`](https://pkg.robjhyndman.com/forecast/reference/ets.md) for
+  very short series, now use the
+  [`ets()`](https://pkg.robjhyndman.com/forecast/reference/ets.md) form
+  of `beta`, which must not be greater than `alpha`. Previously `beta`
+  was the parameter used by
+  [`HoltWinters()`](https://rdrr.io/r/stats/HoltWinters.html), so
+  supplied values had a different meaning from `initial = "optimal"`,
+  and prediction intervals were too wide. To reproduce earlier point
+  forecasts, replace `beta` with `alpha * beta`
+  ([@numero-uno-jpn](https://github.com/numero-uno-jpn),
+  [\#1359](https://github.com/robjhyndman/forecast/issues/1359)).
+- [`holt()`](https://pkg.robjhyndman.com/forecast/reference/ses.md) and
+  [`hw()`](https://pkg.robjhyndman.com/forecast/reference/ses.md) with
+  `initial = "simple"`, and
+  [`ets()`](https://pkg.robjhyndman.com/forecast/reference/ets.md) for
+  very short series, no longer fail when rounding error puts an
+  estimated smoothing parameter just outside the unit interval.
+  Previously
+  [`ets()`](https://pkg.robjhyndman.com/forecast/reference/ets.md) could
+  drop the seasonal or trend component as a result.
+- [`InvBoxCox()`](https://pkg.robjhyndman.com/forecast/reference/BoxCox.md)
+  with `biasadj = TRUE` now gives correct results for negative
+  back-transformed values. Previously the adjustment had the wrong sign
+  or gave `NaN`, which also affected forecasts and fitted values
+  ([@numero-uno-jpn](https://github.com/numero-uno-jpn),
+  [\#1360](https://github.com/robjhyndman/forecast/issues/1360)).
+- [`InvBoxCox()`](https://pkg.robjhyndman.com/forecast/reference/BoxCox.md)
+  with `biasadj = TRUE` now returns 0 rather than `NaN` when the
+  back-transformed value is exactly zero.
 
 ## forecast 9.1.0
 
