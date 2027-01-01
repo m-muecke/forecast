@@ -8,13 +8,13 @@
 #include <numeric>
 #include <utility>
 
-EtsTargetFunction::EtsTargetFunction(const std::vector<double> &p_y,
+EtsTargetFunction::EtsTargetFunction(std::vector<double> p_y,
                                      int p_nstate,
                                      int p_errortype,
                                      int p_trendtype,
                                      int p_seasontype,
-                                     const std::vector<double> &p_lower,
-                                     const std::vector<double> &p_upper,
+                                     std::vector<double> p_lower,
+                                     std::vector<double> p_upper,
                                      const std::string &p_opt_crit,
                                      int p_nmse,
                                      const std::string &p_bounds,
@@ -29,18 +29,18 @@ EtsTargetFunction::EtsTargetFunction(const std::vector<double> &p_y,
                                      double p_beta,
                                      double p_gamma,
                                      double p_phi)
-    : y(p_y),
+    : y(std::move(p_y)),
       nstate(p_nstate),
       errortype(p_errortype),
       trendtype(p_trendtype),
       seasontype(p_seasontype),
-      lower(p_lower),
-      upper(p_upper),
+      lower(std::move(p_lower)),
+      upper(std::move(p_upper)),
       opt_crit(p_opt_crit),
       nmse(p_nmse),
       bounds(p_bounds),
       m(p_m),
-      n(static_cast<int>(p_y.size())),
+      n(static_cast<int>(y.size())),
       alpha(p_alpha),
       beta(p_beta),
       gamma(p_gamma),
@@ -57,24 +57,25 @@ EtsTargetFunction::EtsTargetFunction(const std::vector<double> &p_y,
       givenBeta(p_givenBeta),
       givenGamma(p_givenGamma) {}
 
-void EtsTargetFunction::eval(const double *p_par, int p_par_length) {
+double EtsTargetFunction::eval(const double *p_par, int p_par_length) {
   // Check if the parameter configuration has changed, if not, just return.
   if (par.size() == static_cast<std::size_t>(p_par_length) && std::equal(par.begin(), par.end(), p_par)) {
-    return;
+    return objval;
   }
 
-  this->par.assign(p_par, p_par + p_par_length);
+  par.assign(p_par, p_par + p_par_length);
+  objval = objective();
+  return objval;
+}
 
+double EtsTargetFunction::objective() {
   int j = 0;
   if (optAlpha) this->alpha = par[j++];
   if (optBeta) this->beta = par[j++];
   if (optGamma) this->gamma = par[j++];
   if (optPhi) this->phi = par[j++];
 
-  if (!this->check_params()) {
-    this->objval = R_PosInf;
-    return;
-  }
+  if (!this->check_params()) return R_PosInf;
 
   this->state.assign(par.end() - nstate, par.end());
 
@@ -91,8 +92,7 @@ void EtsTargetFunction::eval(const double *p_par, int p_par_length) {
     // Check states
     if (seasontype == 2 &&
         std::any_of(state.begin() + season_start, state.end(), [](double s) { return s < 0; })) {
-      this->objval = R_PosInf;
-      return;
+      return R_PosInf;
     }
   }
 
@@ -105,38 +105,26 @@ void EtsTargetFunction::eval(const double *p_par, int p_par_length) {
   // Avoid perfect fits
   this->lik = std::max(this->lik, -1e10);
 
-  if (ISNAN(this->lik)) {
-    this->objval = R_PosInf;
-    return;
+  if (ISNAN(this->lik)) return R_PosInf;
+
+  if (opt_crit == "lik") return lik;
+  if (opt_crit == "mse") return amse[0];
+
+  double mean = 0;
+  if (opt_crit == "amse") {
+    for (int i = 0; i < nmse; i++) {
+      mean += amse[i] / nmse;
+    }
+  } else if (opt_crit == "sigma") {
+    for (const double ei : e) {
+      mean += ei * ei / n;
+    }
+  } else if (opt_crit == "mae") {
+    for (const double ei : e) {
+      mean += std::fabs(ei) / n;
+    }
   }
-
-  if (this->opt_crit == "lik")
-    this->objval = this->lik;
-  else if (this->opt_crit == "mse")
-    this->objval = this->amse[0];
-  else if (this->opt_crit == "amse") {
-    double mean = 0;
-    for (int i = 0; i < this->nmse; i++) {
-      mean += amse[i] / this->nmse;
-    }
-    this->objval = mean;
-
-  } else if (this->opt_crit == "sigma") {
-    double mean = 0;
-    const int ne = e.size();
-    for (int i = 0; i < ne; i++) {
-      mean += e[i] * e[i] / ne;
-    }
-    this->objval = mean;
-
-  } else if (this->opt_crit == "mae") {
-    double mean = 0;
-    const int ne = e.size();
-    for (int i = 0; i < ne; i++) {
-      mean += std::fabs(e[i]) / ne;
-    }
-    this->objval = mean;
-  }
+  return mean;
 }
 
 bool EtsTargetFunction::check_params() {

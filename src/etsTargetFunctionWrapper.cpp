@@ -1,6 +1,7 @@
 #include <cfloat>
 #include <cmath>
 #include <string>
+#include <utility>
 #include <vector>
 
 // For R's Nelder-Mead solver
@@ -22,21 +23,15 @@ bool admissible(double alpha,
                        m, beta.isNotNull(), gamma.isNotNull());
 }
 
-static double targetFunctionEtsNelderMead(int n, double *par, void *ex) {
-  EtsTargetFunction* sp = static_cast<EtsTargetFunction*>(ex);
-  sp->eval(par, n);
-  return sp->getObjVal();
-}
-
 // [[Rcpp::export(rng = false)]]
 Rcpp::List etsNelderMead(Rcpp::NumericVector par,
-                         const std::vector<double> &y,
+                         std::vector<double> y,
                          int nstate,
                          int errortype,
                          int trendtype,
                          int seasontype,
-                         const std::vector<double> &lower,
-                         const std::vector<double> &upper,
+                         std::vector<double> lower,
+                         std::vector<double> upper,
                          const std::string &opt_crit,
                          int nmse,
                          const std::string &bounds,
@@ -53,15 +48,25 @@ Rcpp::List etsNelderMead(Rcpp::NumericVector par,
                          double phi,
                          int trace,
                          int maxit) {
-  EtsTargetFunction target(y, nstate, errortype, trendtype, seasontype, lower, upper, opt_crit, nmse,
-                           bounds, m, optAlpha, optBeta, optGamma, optPhi, givenBeta, givenGamma,
+  EtsTargetFunction target(std::move(y), nstate, errortype, trendtype, seasontype,
+                           std::move(lower), std::move(upper), opt_crit, nmse, bounds, m,
+                           optAlpha, optBeta, optGamma, optPhi, givenBeta, givenGamma,
                            alpha, beta, gamma, phi);
+
+  // nmmin() would raise an R error here, which skips C++ destructors
+  if (!R_FINITE(target.eval(par.begin(), par.size()))) {
+    Rcpp::stop("function cannot be evaluated at initial parameters");
+  }
+
+  const auto objective = [](int n, double *par, void *ex) {
+    return static_cast<EtsTargetFunction *>(ex)->eval(par, n);
+  };
   int fncount = 0, fail = 0;
   double Fmin = 0.0;
   Rcpp::NumericVector opar(par.size());
 
-  nmmin(par.size(), par.begin(), opar.begin(), &Fmin, targetFunctionEtsNelderMead, &fail,
-        R_NegInf, std::sqrt(DBL_EPSILON), &target, 1.0, 0.5, 2.0, trace, &fncount, maxit);
+  nmmin(par.size(), par.begin(), opar.begin(), &Fmin, objective, &fail, R_NegInf,
+        std::sqrt(DBL_EPSILON), &target, 1.0, 0.5, 2.0, trace, &fncount, maxit);
 
   return Rcpp::List::create(
     Rcpp::Named("value") = Fmin,

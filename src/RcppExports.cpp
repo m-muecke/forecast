@@ -88,18 +88,18 @@ BEGIN_RCPP
 END_RCPP
 }
 // etsNelderMead
-Rcpp::List etsNelderMead(Rcpp::NumericVector par, const std::vector<double>& y, int nstate, int errortype, int trendtype, int seasontype, const std::vector<double>& lower, const std::vector<double>& upper, const std::string& opt_crit, int nmse, const std::string& bounds, int m, bool optAlpha, bool optBeta, bool optGamma, bool optPhi, bool givenBeta, bool givenGamma, double alpha, double beta, double gamma, double phi, int trace, int maxit);
+Rcpp::List etsNelderMead(Rcpp::NumericVector par, std::vector<double> y, int nstate, int errortype, int trendtype, int seasontype, std::vector<double> lower, std::vector<double> upper, const std::string& opt_crit, int nmse, const std::string& bounds, int m, bool optAlpha, bool optBeta, bool optGamma, bool optPhi, bool givenBeta, bool givenGamma, double alpha, double beta, double gamma, double phi, int trace, int maxit);
 RcppExport SEXP _forecast_etsNelderMead(SEXP parSEXP, SEXP ySEXP, SEXP nstateSEXP, SEXP errortypeSEXP, SEXP trendtypeSEXP, SEXP seasontypeSEXP, SEXP lowerSEXP, SEXP upperSEXP, SEXP opt_critSEXP, SEXP nmseSEXP, SEXP boundsSEXP, SEXP mSEXP, SEXP optAlphaSEXP, SEXP optBetaSEXP, SEXP optGammaSEXP, SEXP optPhiSEXP, SEXP givenBetaSEXP, SEXP givenGammaSEXP, SEXP alphaSEXP, SEXP betaSEXP, SEXP gammaSEXP, SEXP phiSEXP, SEXP traceSEXP, SEXP maxitSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< Rcpp::NumericVector >::type par(parSEXP);
-    Rcpp::traits::input_parameter< const std::vector<double>& >::type y(ySEXP);
+    Rcpp::traits::input_parameter< std::vector<double> >::type y(ySEXP);
     Rcpp::traits::input_parameter< int >::type nstate(nstateSEXP);
     Rcpp::traits::input_parameter< int >::type errortype(errortypeSEXP);
     Rcpp::traits::input_parameter< int >::type trendtype(trendtypeSEXP);
     Rcpp::traits::input_parameter< int >::type seasontype(seasontypeSEXP);
-    Rcpp::traits::input_parameter< const std::vector<double>& >::type lower(lowerSEXP);
-    Rcpp::traits::input_parameter< const std::vector<double>& >::type upper(upperSEXP);
+    Rcpp::traits::input_parameter< std::vector<double> >::type lower(lowerSEXP);
+    Rcpp::traits::input_parameter< std::vector<double> >::type upper(upperSEXP);
     Rcpp::traits::input_parameter< const std::string& >::type opt_crit(opt_critSEXP);
     Rcpp::traits::input_parameter< int >::type nmse(nmseSEXP);
     Rcpp::traits::input_parameter< const std::string& >::type bounds(boundsSEXP);
