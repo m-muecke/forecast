@@ -1,3 +1,5 @@
+#include <cfloat>
+#include <cmath>
 #include <string>
 #include <vector>
 
@@ -6,45 +8,6 @@
 #include <Rcpp.h>
 
 #include "etsTargetFunction.h"
-
-// This function initializes all the parameters, constructs an
-// object of type EtsTargetFunction and adds an external pointer
-// to this object with name "ets.xptr"
-// to the environment submitted as rho
-//
-// [[Rcpp::export(rng = false)]]
-Rcpp::Environment etsTargetFunctionInit(const Rcpp::NumericVector &y,
-                                        int nstate,
-                                        int errortype,
-                                        int trendtype,
-                                        int seasontype,
-                                        const Rcpp::NumericVector &lower,
-                                        const Rcpp::NumericVector &upper,
-                                        const std::string &opt_crit,
-                                        int nmse,
-                                        const std::string &bounds,
-                                        int m,
-                                        bool optAlpha,
-                                        bool optBeta,
-                                        bool optGamma,
-                                        bool optPhi,
-                                        bool givenBeta,
-                                        bool givenGamma,
-                                        double alpha,
-                                        double beta,
-                                        double gamma,
-                                        double phi,
-                                        Rcpp::Environment &rho) {
-  const Rcpp::XPtr<EtsTargetFunction> sp(
-      new EtsTargetFunction(Rcpp::as<std::vector<double>>(y), nstate, errortype, trendtype, seasontype,
-                            Rcpp::as<std::vector<double>>(lower), Rcpp::as<std::vector<double>>(upper), opt_crit, nmse,
-                            bounds, m, optAlpha, optBeta, optGamma, optPhi, givenBeta, givenGamma, alpha, beta, gamma,
-                            phi),
-      true);
-
-  rho["ets.xptr"] = sp;
-  return rho;
-}
 
 // [[Rcpp::export(rng = false)]]
 bool admissible(double alpha,
@@ -67,23 +30,38 @@ static double targetFunctionEtsNelderMead(int n, double *par, void *ex) {
 
 // [[Rcpp::export(rng = false)]]
 Rcpp::List etsNelderMead(Rcpp::NumericVector par,
-                         const Rcpp::Environment &env,
-                         double abstol,
-                         double intol,
+                         const std::vector<double> &y,
+                         int nstate,
+                         int errortype,
+                         int trendtype,
+                         int seasontype,
+                         const std::vector<double> &lower,
+                         const std::vector<double> &upper,
+                         const std::string &opt_crit,
+                         int nmse,
+                         const std::string &bounds,
+                         int m,
+                         bool optAlpha,
+                         bool optBeta,
+                         bool optGamma,
+                         bool optPhi,
+                         bool givenBeta,
+                         bool givenGamma,
                          double alpha,
                          double beta,
                          double gamma,
+                         double phi,
                          int trace,
                          int maxit) {
+  EtsTargetFunction target(y, nstate, errortype, trendtype, seasontype, lower, upper, opt_crit, nmse,
+                           bounds, m, optAlpha, optBeta, optGamma, optPhi, givenBeta, givenGamma,
+                           alpha, beta, gamma, phi);
   int fncount = 0, fail = 0;
   double Fmin = 0.0;
   Rcpp::NumericVector opar(par.size());
 
-  Rcpp::XPtr<EtsTargetFunction> sp(env.get("ets.xptr"));
-
-  nmmin(par.size(), par.begin(), opar.begin(), &Fmin,
-        targetFunctionEtsNelderMead, &fail, abstol, intol, sp, alpha, beta,
-        gamma, trace, &fncount, maxit);
+  nmmin(par.size(), par.begin(), opar.begin(), &Fmin, targetFunctionEtsNelderMead, &fail,
+        R_NegInf, std::sqrt(DBL_EPSILON), &target, 1.0, 0.5, 2.0, trace, &fncount, maxit);
 
   return Rcpp::List::create(
     Rcpp::Named("value") = Fmin,

@@ -17,16 +17,12 @@ calcTBATSFaster <- function(y, yHat, wTranspose, F, x, g, e, xNought) {
     invisible(.Call(`_forecast_calcTBATSFaster`, y, yHat, wTranspose, F, x, g, e, xNought))
 }
 
-etsTargetFunctionInit <- function(y, nstate, errortype, trendtype, seasontype, lower, upper, opt_crit, nmse, bounds, m, optAlpha, optBeta, optGamma, optPhi, givenBeta, givenGamma, alpha, beta, gamma, phi, rho) {
-    .Call(`_forecast_etsTargetFunctionInit`, y, nstate, errortype, trendtype, seasontype, lower, upper, opt_crit, nmse, bounds, m, optAlpha, optBeta, optGamma, optPhi, givenBeta, givenGamma, alpha, beta, gamma, phi, rho)
-}
-
 admissible <- function(alpha, beta, gamma, phi, m) {
     .Call(`_forecast_admissible`, alpha, beta, gamma, phi, m)
 }
 
-etsNelderMead <- function(par, env, abstol, intol, alpha, beta, gamma, trace, maxit) {
-    .Call(`_forecast_etsNelderMead`, par, env, abstol, intol, alpha, beta, gamma, trace, maxit)
+etsNelderMead <- function(par, y, nstate, errortype, trendtype, seasontype, lower, upper, opt_crit, nmse, bounds, m, optAlpha, optBeta, optGamma, optPhi, givenBeta, givenGamma, alpha, beta, gamma, phi, trace, maxit) {
+    .Call(`_forecast_etsNelderMead`, par, y, nstate, errortype, trendtype, seasontype, lower, upper, opt_crit, nmse, bounds, m, optAlpha, optBeta, optGamma, optPhi, givenBeta, givenGamma, alpha, beta, gamma, phi, trace, maxit)
 }
 
 makeBATSWMatrix <- function(smallPhi, sPeriods, arCoefs, maCoefs) {

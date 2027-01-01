@@ -73,37 +73,6 @@ BEGIN_RCPP
     return R_NilValue;
 END_RCPP
 }
-// etsTargetFunctionInit
-Rcpp::Environment etsTargetFunctionInit(const Rcpp::NumericVector& y, int nstate, int errortype, int trendtype, int seasontype, const Rcpp::NumericVector& lower, const Rcpp::NumericVector& upper, const std::string& opt_crit, int nmse, const std::string& bounds, int m, bool optAlpha, bool optBeta, bool optGamma, bool optPhi, bool givenBeta, bool givenGamma, double alpha, double beta, double gamma, double phi, Rcpp::Environment& rho);
-RcppExport SEXP _forecast_etsTargetFunctionInit(SEXP ySEXP, SEXP nstateSEXP, SEXP errortypeSEXP, SEXP trendtypeSEXP, SEXP seasontypeSEXP, SEXP lowerSEXP, SEXP upperSEXP, SEXP opt_critSEXP, SEXP nmseSEXP, SEXP boundsSEXP, SEXP mSEXP, SEXP optAlphaSEXP, SEXP optBetaSEXP, SEXP optGammaSEXP, SEXP optPhiSEXP, SEXP givenBetaSEXP, SEXP givenGammaSEXP, SEXP alphaSEXP, SEXP betaSEXP, SEXP gammaSEXP, SEXP phiSEXP, SEXP rhoSEXP) {
-BEGIN_RCPP
-    Rcpp::RObject rcpp_result_gen;
-    Rcpp::traits::input_parameter< const Rcpp::NumericVector& >::type y(ySEXP);
-    Rcpp::traits::input_parameter< int >::type nstate(nstateSEXP);
-    Rcpp::traits::input_parameter< int >::type errortype(errortypeSEXP);
-    Rcpp::traits::input_parameter< int >::type trendtype(trendtypeSEXP);
-    Rcpp::traits::input_parameter< int >::type seasontype(seasontypeSEXP);
-    Rcpp::traits::input_parameter< const Rcpp::NumericVector& >::type lower(lowerSEXP);
-    Rcpp::traits::input_parameter< const Rcpp::NumericVector& >::type upper(upperSEXP);
-    Rcpp::traits::input_parameter< const std::string& >::type opt_crit(opt_critSEXP);
-    Rcpp::traits::input_parameter< int >::type nmse(nmseSEXP);
-    Rcpp::traits::input_parameter< const std::string& >::type bounds(boundsSEXP);
-    Rcpp::traits::input_parameter< int >::type m(mSEXP);
-    Rcpp::traits::input_parameter< bool >::type optAlpha(optAlphaSEXP);
-    Rcpp::traits::input_parameter< bool >::type optBeta(optBetaSEXP);
-    Rcpp::traits::input_parameter< bool >::type optGamma(optGammaSEXP);
-    Rcpp::traits::input_parameter< bool >::type optPhi(optPhiSEXP);
-    Rcpp::traits::input_parameter< bool >::type givenBeta(givenBetaSEXP);
-    Rcpp::traits::input_parameter< bool >::type givenGamma(givenGammaSEXP);
-    Rcpp::traits::input_parameter< double >::type alpha(alphaSEXP);
-    Rcpp::traits::input_parameter< double >::type beta(betaSEXP);
-    Rcpp::traits::input_parameter< double >::type gamma(gammaSEXP);
-    Rcpp::traits::input_parameter< double >::type phi(phiSEXP);
-    Rcpp::traits::input_parameter< Rcpp::Environment& >::type rho(rhoSEXP);
-    rcpp_result_gen = Rcpp::wrap(etsTargetFunctionInit(y, nstate, errortype, trendtype, seasontype, lower, upper, opt_crit, nmse, bounds, m, optAlpha, optBeta, optGamma, optPhi, givenBeta, givenGamma, alpha, beta, gamma, phi, rho));
-    return rcpp_result_gen;
-END_RCPP
-}
 // admissible
 bool admissible(double alpha, const Rcpp::Nullable<double>& beta, const Rcpp::Nullable<double>& gamma, const Rcpp::Nullable<double>& phi, int m);
 RcppExport SEXP _forecast_admissible(SEXP alphaSEXP, SEXP betaSEXP, SEXP gammaSEXP, SEXP phiSEXP, SEXP mSEXP) {
@@ -119,20 +88,35 @@ BEGIN_RCPP
 END_RCPP
 }
 // etsNelderMead
-Rcpp::List etsNelderMead(Rcpp::NumericVector par, const Rcpp::Environment& env, double abstol, double intol, double alpha, double beta, double gamma, int trace, int maxit);
-RcppExport SEXP _forecast_etsNelderMead(SEXP parSEXP, SEXP envSEXP, SEXP abstolSEXP, SEXP intolSEXP, SEXP alphaSEXP, SEXP betaSEXP, SEXP gammaSEXP, SEXP traceSEXP, SEXP maxitSEXP) {
+Rcpp::List etsNelderMead(Rcpp::NumericVector par, const std::vector<double>& y, int nstate, int errortype, int trendtype, int seasontype, const std::vector<double>& lower, const std::vector<double>& upper, const std::string& opt_crit, int nmse, const std::string& bounds, int m, bool optAlpha, bool optBeta, bool optGamma, bool optPhi, bool givenBeta, bool givenGamma, double alpha, double beta, double gamma, double phi, int trace, int maxit);
+RcppExport SEXP _forecast_etsNelderMead(SEXP parSEXP, SEXP ySEXP, SEXP nstateSEXP, SEXP errortypeSEXP, SEXP trendtypeSEXP, SEXP seasontypeSEXP, SEXP lowerSEXP, SEXP upperSEXP, SEXP opt_critSEXP, SEXP nmseSEXP, SEXP boundsSEXP, SEXP mSEXP, SEXP optAlphaSEXP, SEXP optBetaSEXP, SEXP optGammaSEXP, SEXP optPhiSEXP, SEXP givenBetaSEXP, SEXP givenGammaSEXP, SEXP alphaSEXP, SEXP betaSEXP, SEXP gammaSEXP, SEXP phiSEXP, SEXP traceSEXP, SEXP maxitSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< Rcpp::NumericVector >::type par(parSEXP);
-    Rcpp::traits::input_parameter< const Rcpp::Environment& >::type env(envSEXP);
-    Rcpp::traits::input_parameter< double >::type abstol(abstolSEXP);
-    Rcpp::traits::input_parameter< double >::type intol(intolSEXP);
+    Rcpp::traits::input_parameter< const std::vector<double>& >::type y(ySEXP);
+    Rcpp::traits::input_parameter< int >::type nstate(nstateSEXP);
+    Rcpp::traits::input_parameter< int >::type errortype(errortypeSEXP);
+    Rcpp::traits::input_parameter< int >::type trendtype(trendtypeSEXP);
+    Rcpp::traits::input_parameter< int >::type seasontype(seasontypeSEXP);
+    Rcpp::traits::input_parameter< const std::vector<double>& >::type lower(lowerSEXP);
+    Rcpp::traits::input_parameter< const std::vector<double>& >::type upper(upperSEXP);
+    Rcpp::traits::input_parameter< const std::string& >::type opt_crit(opt_critSEXP);
+    Rcpp::traits::input_parameter< int >::type nmse(nmseSEXP);
+    Rcpp::traits::input_parameter< const std::string& >::type bounds(boundsSEXP);
+    Rcpp::traits::input_parameter< int >::type m(mSEXP);
+    Rcpp::traits::input_parameter< bool >::type optAlpha(optAlphaSEXP);
+    Rcpp::traits::input_parameter< bool >::type optBeta(optBetaSEXP);
+    Rcpp::traits::input_parameter< bool >::type optGamma(optGammaSEXP);
+    Rcpp::traits::input_parameter< bool >::type optPhi(optPhiSEXP);
+    Rcpp::traits::input_parameter< bool >::type givenBeta(givenBetaSEXP);
+    Rcpp::traits::input_parameter< bool >::type givenGamma(givenGammaSEXP);
     Rcpp::traits::input_parameter< double >::type alpha(alphaSEXP);
     Rcpp::traits::input_parameter< double >::type beta(betaSEXP);
     Rcpp::traits::input_parameter< double >::type gamma(gammaSEXP);
+    Rcpp::traits::input_parameter< double >::type phi(phiSEXP);
     Rcpp::traits::input_parameter< int >::type trace(traceSEXP);
     Rcpp::traits::input_parameter< int >::type maxit(maxitSEXP);
-    rcpp_result_gen = Rcpp::wrap(etsNelderMead(par, env, abstol, intol, alpha, beta, gamma, trace, maxit));
+    rcpp_result_gen = Rcpp::wrap(etsNelderMead(par, y, nstate, errortype, trendtype, seasontype, lower, upper, opt_crit, nmse, bounds, m, optAlpha, optBeta, optGamma, optPhi, givenBeta, givenGamma, alpha, beta, gamma, phi, trace, maxit));
     return rcpp_result_gen;
 END_RCPP
 }
@@ -291,9 +275,8 @@ static const R_CallMethodDef CallEntries[] = {
     {"_forecast_calcBATSFaster", (DL_FUNC) &_forecast_calcBATSFaster, 13},
     {"_forecast_calcWTilda", (DL_FUNC) &_forecast_calcWTilda, 2},
     {"_forecast_calcTBATSFaster", (DL_FUNC) &_forecast_calcTBATSFaster, 8},
-    {"_forecast_etsTargetFunctionInit", (DL_FUNC) &_forecast_etsTargetFunctionInit, 22},
     {"_forecast_admissible", (DL_FUNC) &_forecast_admissible, 5},
-    {"_forecast_etsNelderMead", (DL_FUNC) &_forecast_etsNelderMead, 9},
+    {"_forecast_etsNelderMead", (DL_FUNC) &_forecast_etsNelderMead, 24},
     {"_forecast_makeBATSWMatrix", (DL_FUNC) &_forecast_makeBATSWMatrix, 4},
     {"_forecast_makeBATSGMatrix", (DL_FUNC) &_forecast_makeBATSGMatrix, 6},
     {"_forecast_makeTBATSWMatrix", (DL_FUNC) &_forecast_makeTBATSWMatrix, 5},

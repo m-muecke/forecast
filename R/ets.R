@@ -682,7 +682,7 @@ etsmodel <- function(
     ))
   }
 
-  env <- etsTargetFunctionInitWrapper(
+  fred <- optimize_ets(
     par = par,
     y = y,
     nstate = nstate,
@@ -699,20 +699,11 @@ etsmodel <- function(
     bounds = bounds,
     m = m,
     pnames = names(par),
-    pnames2 = names(par.noopt)
-  )
-
-  fred <- etsNelderMead(
-    par = par,
-    env = env,
-    abstol = -Inf,
-    intol = sqrt(.Machine$double.eps),
-    alpha = 1.0,
-    beta = 0.5,
-    gamma = 2.0,
+    pnames2 = names(par.noopt),
     trace = trace,
     maxit = maxit
   )
+
   fit.par <- fred$par
   names(fit.par) <- names(par)
   init.state <- fit.par[(np - nstate + 1):np]
@@ -786,7 +777,7 @@ etsmodel <- function(
   )
 }
 
-etsTargetFunctionInitWrapper <- function(
+optimize_ets <- function(
   par,
   y,
   nstate,
@@ -802,7 +793,9 @@ etsTargetFunctionInitWrapper <- function(
   bounds,
   m,
   pnames,
-  pnames2
+  pnames2,
+  trace,
+  maxit
 ) {
   names(par) <- pnames
   names(par.noopt) <- pnames2
@@ -855,9 +848,8 @@ etsTargetFunctionInitWrapper <- function(
     gamma <- 0
   }
 
-  env <- new.env(parent = emptyenv())
-
-  res <- etsTargetFunctionInit(
+  etsNelderMead(
+    par = par,
     y = y,
     nstate = nstate,
     errortype = switch(errortype, A = 1L, M = 2L),
@@ -879,9 +871,9 @@ etsTargetFunctionInitWrapper <- function(
     beta = beta,
     gamma = gamma,
     phi = phi,
-    rho = env
+    trace = trace,
+    maxit = maxit
   )
-  res
 }
 
 initparam <- function(
