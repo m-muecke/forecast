@@ -53,7 +53,11 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="forecast-development-version">forecast (development version)<a class="anchor" aria-label="anchor" href="#forecast-development-version"></a></h2>
 <ul><li>
+<code><a href="../reference/dshw.html">dshw()</a></code>, and <code><a href="../reference/ses.html">ses()</a></code>, <code><a href="../reference/ses.html">holt()</a></code> and <code><a href="../reference/ses.html">hw()</a></code> with <code>initial = "simple"</code>, are now several times faster for longer series.</li>
+<li>
 <code><a href="../reference/ets.html">ets()</a></code> is now more than twice as fast for monthly data, with a smaller gain for quarterly data. Very small changes in estimates occur for some short series, mostly because rounding error no longer rejects valid parameters of seasonal models without a trend (<a href="https://github.com/saif06910" class="external-link">@saif06910</a>, <a href="https://github.com/robjhyndman/forecast/issues/1353" class="external-link">#1353</a>).</li>
+<li>
+<code><a href="../reference/forecast.ets.html">forecast.ets()</a></code> is now much faster for additive seasonality with a long period.</li>
 <li>
 <code><a href="../reference/ets.html">ets()</a></code> with <code>bounds = "admissible"</code> now considers seasonal models without a trend for quarterly data. Previously their starting values were wrongly rejected due to rounding error (<a href="https://github.com/robjhyndman/forecast/issues/1353" class="external-link">#1353</a>).</li>
 <li>
@@ -82,6 +86,10 @@
 <li>
 <code><a href="https://rdrr.io/r/stats/residuals.html" class="external-link">residuals()</a></code> for <code><a href="../reference/spline_model.html">spline_model()</a></code> models and their forecasts now has three types: <code>"innovation"</code> (standardized one-step forecast errors), <code>"response"</code> (observations minus one-step forecasts) and <code>"smooth"</code> (observations minus the fitted smoothing spline). Previously, the innovation residuals of models without a Box-Cox transformation, and all response residuals, were the smooth residuals.</li>
 <li>
+<code><a href="../reference/spline_model.html">spline_model()</a></code> and <code><a href="../reference/forecast.spline_model.html">splinef()</a></code> are now much faster. Residuals and prediction intervals can change very slightly.</li>
+<li>
+<code><a href="../reference/spline_model.html">spline_model()</a></code> and <code><a href="../reference/forecast.spline_model.html">splinef()</a></code> now return residuals and prediction intervals for series longer than 1000 observations.</li>
+<li>
 <code><a href="../reference/forecast.theta_model.html">thetaf()</a></code> and <code><a href="../reference/forecast.theta_model.html">forecast.theta_model()</a></code> now scale the prediction intervals by the seasonal component when the seasonality is multiplicative. Previously the intervals were too wide in low seasons and too narrow in high seasons. The bias adjustment used when <code>biasadj = TRUE</code> is similarly corrected for both forecasts and fitted values (<a href="https://github.com/numero-uno-jpn" class="external-link">@numero-uno-jpn</a>, <a href="https://github.com/robjhyndman/forecast/issues/1357" class="external-link">#1357</a>).</li>
 <li>
 <code><a href="../reference/is.constant.html">is.constant()</a></code> now ignores missing values. As a result, <code><a href="../reference/auto.arima.html">auto.arima()</a></code> gives correct forecasts for constant series and exact linear trends with missing values, rather than zero or flat forecasts, and <code><a href="../reference/forecast.theta_model.html">thetaf()</a></code> no longer errors for constant seasonal series with missing values (<a href="https://github.com/numero-uno-jpn" class="external-link">@numero-uno-jpn</a>, <a href="https://github.com/robjhyndman/forecast/issues/1358" class="external-link">#1358</a>).</li>
@@ -95,6 +103,8 @@
 <code><a href="../reference/BoxCox.html">InvBoxCox()</a></code> with <code>biasadj = TRUE</code> now gives correct results for negative back-transformed values. Previously the adjustment had the wrong sign or gave <code>NaN</code>, which also affected forecasts and fitted values (<a href="https://github.com/numero-uno-jpn" class="external-link">@numero-uno-jpn</a>, <a href="https://github.com/robjhyndman/forecast/issues/1360" class="external-link">#1360</a>).</li>
 <li>
 <code><a href="../reference/BoxCox.html">InvBoxCox()</a></code> with <code>biasadj = TRUE</code> now returns 0 rather than <code>NaN</code> when the back-transformed value is exactly zero.</li>
+<li>
+<code><a href="../reference/dshw.html">dshw()</a></code> now corrects the initial trend. Estimates and forecasts will change (<a href="https://github.com/SpiliosDimakopoulos" class="external-link">@SpiliosDimakopoulos</a>, <a href="https://github.com/robjhyndman/forecast/issues/1366" class="external-link">#1366</a>).</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="9.1.0" id="forecast-910">forecast 9.1.0<a class="anchor" aria-label="anchor" href="#forecast-910"></a></h2><p class="text-muted">CRAN release: 2026-12-10</p>

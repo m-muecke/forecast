@@ -2,6 +2,11 @@
 
 ## forecast (development version)
 
+- [`dshw()`](https://pkg.robjhyndman.com/forecast/reference/dshw.md),
+  and [`ses()`](https://pkg.robjhyndman.com/forecast/reference/ses.md),
+  [`holt()`](https://pkg.robjhyndman.com/forecast/reference/ses.md) and
+  [`hw()`](https://pkg.robjhyndman.com/forecast/reference/ses.md) with
+  `initial = "simple"`, are now several times faster for longer series.
 - [`ets()`](https://pkg.robjhyndman.com/forecast/reference/ets.md) is
   now more than twice as fast for monthly data, with a smaller gain for
   quarterly data. Very small changes in estimates occur for some short
@@ -9,6 +14,8 @@
   parameters of seasonal models without a trend
   ([@saif06910](https://github.com/saif06910),
   [\#1353](https://github.com/robjhyndman/forecast/issues/1353)).
+- [`forecast.ets()`](https://pkg.robjhyndman.com/forecast/reference/forecast.ets.md)
+  is now much faster for additive seasonality with a long period.
 - [`ets()`](https://pkg.robjhyndman.com/forecast/reference/ets.md) with
   `bounds = "admissible"` now considers seasonal models without a trend
   for quarterly data. Previously their starting values were wrongly
@@ -103,6 +110,16 @@
   fitted smoothing spline). Previously, the innovation residuals of
   models without a Box-Cox transformation, and all response residuals,
   were the smooth residuals.
+- [`spline_model()`](https://pkg.robjhyndman.com/forecast/reference/spline_model.md)
+  and
+  [`splinef()`](https://pkg.robjhyndman.com/forecast/reference/forecast.spline_model.md)
+  are now much faster. Residuals and prediction intervals can change
+  very slightly.
+- [`spline_model()`](https://pkg.robjhyndman.com/forecast/reference/spline_model.md)
+  and
+  [`splinef()`](https://pkg.robjhyndman.com/forecast/reference/forecast.spline_model.md)
+  now return residuals and prediction intervals for series longer than
+  1000 observations.
 - [`thetaf()`](https://pkg.robjhyndman.com/forecast/reference/forecast.theta_model.md)
   and
   [`forecast.theta_model()`](https://pkg.robjhyndman.com/forecast/reference/forecast.theta_model.md)
@@ -162,6 +179,10 @@
 - [`InvBoxCox()`](https://pkg.robjhyndman.com/forecast/reference/BoxCox.md)
   with `biasadj = TRUE` now returns 0 rather than `NaN` when the
   back-transformed value is exactly zero.
+- [`dshw()`](https://pkg.robjhyndman.com/forecast/reference/dshw.md) now
+  corrects the initial trend. Estimates and forecasts will change
+  ([@SpiliosDimakopoulos](https://github.com/SpiliosDimakopoulos),
+  [\#1366](https://github.com/robjhyndman/forecast/issues/1366)).
 
 ## forecast 9.1.0
 
